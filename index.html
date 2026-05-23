@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawai Aura Shop</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #ffe4ec;
+  margin: 0;
+  text-align: center;
+}
+
+h1 {
+  margin: 20px 0;
+  color: #ff4d7a;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 12px;
+  border-radius: 15px;
+  width: 220px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.slider img {
+  width: 100%;
+  border-radius: 10px;
+  display: none;
+}
+
+.slider img.active {
+  display: block;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  background: #ff4d7a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff2c62;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌸 Kawai Aura Shop 🌸</h1>
+
+<div class="products" id="products"></div>
+
+<!-- PAYMENT POPUP -->
+
+<div id="paymentBox" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+">
+
+<div style="
+background:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+">
+
+<h2>Pay via UPI 💳</h2>
+
+<img src="qr.png" width="200"><br><br>
+
+<p><b>UPI:</b> fequeenmaurya@okicici</p>
+
+<button onclick="donePayment()">Done Payment</button><br><br> <button onclick="closePayment()">Cancel</button>
+
+</div>
+</div>
+
+<script>
+
+// PRODUCTS (NO COMBO SETS)
+const products = [
+{ name:"Butterfly", price:111, images:["b1.jpeg","b2.jpeg","b3.jpeg"] },
+{ name:"Jellyfish", price:243, images:["j1.jpeg","j2.jpeg","j3.jpeg"] },
+{ name:"Football", price:129, images:["f1.jpeg","f2.jpeg","f3.jpeg"] },
+{ name:"Cake 1", price:91, images:["c1.jpeg","c2.jpeg","c3.jpeg"] },
+{ name:"Cake 2", price:91, images:["c4.jpeg","c5.jpeg","c6.jpeg"] },
+{ name:"Ice Cream", price:138, images:["i1.jpeg","i2.jpeg","i3.jpeg"] },
+{ name:"Teddy", price:117, images:["t1.jpeg","t2.jpeg","t3.jpeg"] }
+];
+
+// RENDER
+const container = document.getElementById("products");
+
+products.forEach((p) => {
+  let imgs = "";
+  p.images.forEach((img, index) => {
+    imgs += `<img src="${img}" class="${index===0?'active':''}">`;
+  });
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="slider">${imgs}</div>
+    <h3>${p.name}</h3>
+    <p>₹${p.price}</p>
+    <button onclick="openPayment('${p.name}')">Buy Now</button>
+  `;
+
+  container.appendChild(card);
+
+  // SLIDER
+  const slides = card.querySelectorAll("img");
+  let index = 0;
+
+  if(slides.length > 1){
+    setInterval(()=>{
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    },2000);
+  }
+});
+
+// PAYMENT
+function openPayment(product) {
+  window.productName = product;
+  document.getElementById("paymentBox").style.display = "flex";
+}
+
+function closePayment() {
+  document.getElementById("paymentBox").style.display = "none";
+}
+
+function donePayment() {
+  alert("Payment done! Send screenshot on Instagram 📸");
+  window.open("https://instagram.com/kawai_.aura", "_blank");
+}
+
+</script>
+
+</body>
+</html>
+
